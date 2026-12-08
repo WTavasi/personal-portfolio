@@ -19,6 +19,8 @@ const ROUTES = {
 };
 const PATHS = Object.fromEntries(Object.entries(ROUTES).map(([path, key]) => [key, path]));
 const SLUGS = new Set(projects.map((p) => p.slug));
+// A project's old addresses, to its current one (FinaTrack is now Jamo: /work/finatrack opens Jamo).
+const RENAMED = Object.fromEntries(projects.flatMap((p) => (p.formerly ?? []).map((old) => [old, p.slug])));
 
 // Hash links from v0.6 (#/resume, #/program, #/hall, ...) still work: they are rewritten once.
 const LEGACY = { resume: 'resume', program: 'resume', about: 'about', hall: 'home', home: 'home', concert: 'home', boot: 'home' };
@@ -54,6 +56,10 @@ export function currentRoute() {
   path = path.replace(/(^|\/)index\.html$/, '').replace(/\/+$/, '');
   if (path in ROUTES) return { key: ROUTES[path] };
   const m = path.match(/^work\/([\w-]+)$/);
+  if (m && RENAMED[m[1]]) {
+    history.replaceState(null, '', pathFor('project', RENAMED[m[1]]));
+    return { key: 'project', param: RENAMED[m[1]] };
+  }
   return m && SLUGS.has(m[1]) ? { key: 'project', param: m[1] } : null;
 }
 

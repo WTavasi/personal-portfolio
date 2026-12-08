@@ -133,16 +133,19 @@ export const projects = [
     ],
   },
   {
-    name: 'FinaTrack: iOS financial portfolio manager',
-    slug: 'finatrack',
-    oneLine: 'A finance app that opens with your face, designed before it was built.',
-    role: 'Product design and iOS build',
-    stack: 'Swift, UIKit, Xcode, Figma',
-    year: '2025',
-    href: 'https://github.com/WTavasi/FinaTrack',
+    name: 'Jamo: every account in one place (formerly FinaTrack)',
+    slug: 'jamo',
+    formerly: ['finatrack'], // its old address still leads here
+    oneLine: 'A Kenya-first money app, rebuilt security first: every request is signed by the phone it comes from.',
+    role: 'Product design, iOS app and backend',
+    stack: 'Swift, SwiftUI, TypeScript, NestJS, PostgreSQL, Redis, Vault, Docker, Figma',
+    year: '2025 to present',
+    href: 'https://github.com/WTavasi/Jamo',
     bullets: [
-      'Designed and built an iOS app for managing a financial portfolio, with Face ID biometric login so users unlock their finances securely and quickly.',
-      'Drove the product design in Figma with wireframes and prototypes. It was presented in a human-computer interaction course as the example of good product design for finance apps.',
+      'Began as FinaTrack, an iOS app in Swift and UIKit that brings M-Pesa, bank and online accounts together on one screen, with a total balance, deposits and withdrawals, and savings goals. Its product design, wireframes and prototypes in Figma were presented in a human-computer interaction course as the example of good product design for finance apps.',
+      'Now being rebuilt as Jamo in SwiftUI, security first: a Face ID or Touch ID app lock with the app’s own PIN as the fallback, sign-up and sign-in with authenticator codes and recovery codes, and a Security Centre for removing devices.',
+      'Backed by NestJS services in TypeScript, each in its own trust zone: every request is signed by the device’s key and checked for timing and reuse, keys are held in HashiCorp Vault, outbound traffic passes an allowlist, and security events go to a signed, hash-chained audit log that holds no personal data.',
+      'Every change has to pass more than 130 backend tests, secret scanning, static analysis, dependency and container image scans, and an end-to-end run of sign-up and sign-in against the running services. The accounts and balances service is next.',
     ],
   },
   {
